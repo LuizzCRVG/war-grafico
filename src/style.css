@@ -1,0 +1,46 @@
+:root {
+  /* Cores extraídas das imagens do desafio */
+  --color-target: #2d2d2d; /* O cinza escuro */
+  --color-border: #ff3131; /* O vermelho */
+  --bg-page: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+}
+
+.map-container {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  /* O filtro drop-shadow cria a borda seguindo o canal alfa (transparência) */
+  /* Aplicamos 4 sombras pequenas para criar o efeito de "outline" sólido */
+  filter: 
+    drop-shadow(2px 0px 0px var(--color-border))
+    drop-shadow(-2px 0px 0px var(--color-border))
+    drop-shadow(0px 2px 0px var(--color-border))
+    drop-shadow(0px -2px 0px var(--color-border));
+}
+
+.map-shape {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-target);
+  
+  /* A mágica: usamos a imagem original como máscara */
+  /* Isso faz com que a div mostre apenas a cor de fundo onde a imagem tem pixels */
+  -webkit-mask-image: url('/mapa.png');
+  mask-image: url('/mapa.png');
+  
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
